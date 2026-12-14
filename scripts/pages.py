@@ -13,13 +13,16 @@ them as {{name}} (the marker must give a value) or {{name|default}} (it may; the
 used otherwise, and may be empty). Several lines are given as a fill, written before the marker
 it belongs to; its lines become the value of the name:
 
-    <!-- fill: light-extra -->
+    <!-- fill: extra -->
       --one: 1;
     <!-- end fill -->
     <!-- part: style-base -->
 
 The value current is the path of the page the visitor is on. The link in the part that leads to
 that path gets aria-current="page", so the menu part is one plain list of links for every page.
+
+A link to another site opens in a new tab and tells a screen reader so. The builder adds that to
+every link whose address starts with http, so a page or a part only writes the plain link.
 
 Anything that fails, a part with no file, a value the part does not use, a fill that is never
 closed, stops the build with a message that names the page and the line, so a typo never
@@ -53,6 +56,8 @@ FILL_START = re.compile(r"^<!-- fill: (\S+) -->$")
 FILL_END = "<!-- end fill -->"
 NAME = re.compile(r"^[a-z][a-z0-9-]*$")
 PLACEHOLDER = re.compile(r"\{\{([a-z][a-z0-9-]*)(?:\|([^}]*))?\}\}")
+OUTSIDE_LINK = re.compile(r'<a ([^>]*href="https?://[^"]*"[^>]*)>(.*?)</a>', re.DOTALL)
+NEW_TAB = r'<a \1 target="_blank" rel="noopener">\2<span class="sr-only"> (opens in a new tab)</span></a>'
 
 
 class PartError(Exception):
@@ -116,7 +121,7 @@ def render(name, values, fills, parts, where):
 
 
 def expand(text, parts, origin, steps_dir=None):
-    """The text with every part marker and steps marker replaced. origin names the text in
+    """The finished page: every marker replaced, every link to another site marked. origin names the text in
     messages; steps_dir is the folder of the steps files."""
     out = []
     fills = {}
@@ -155,7 +160,7 @@ def expand(text, parts, origin, steps_dir=None):
         raise PartError(f"{origin}:{open_fill[1]}: the fill {open_fill[0]} is never closed")
     if fills:
         raise PartError(f"{origin}: a fill is written, but no part follows it")
-    return "\n".join(out)
+    return OUTSIDE_LINK.sub(NEW_TAB, "\n".join(out))
 
 
 def build_files(source, parts, steps_dir=None):

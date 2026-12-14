@@ -33,7 +33,7 @@ itself: the menu link to it gets `aria-current="page"`. Several lines are passed
 before the marker line of the part:
 
 ```
-<!-- fill: light-extra -->
+<!-- fill: extra -->
   --one: 1;
 <!-- end fill -->
 <!-- part: style-base -->
@@ -43,6 +43,24 @@ A marker whose part file does not exist, a value the part does not use, or a fil
 closed stops the build with a message that names the page and the line. `scripts/pages.py` is the
 builder (the text at its top is the full description), and the change log page is built with the
 same parts. To change the menu or the footer, change the file in `parts/` and nothing else.
+
+A link to another site is written as a plain link. The builder makes it open in a new tab and adds
+the words that tell a screen reader so.
+
+## The look
+
+The site has one look, dark. The colors are the variables at the top of `parts/style-base.html`; a
+page uses those and never a color of its own, and passes the few extra ones it needs as the fill
+`extra`. `make test` computes the contrast of every text color on every background and fails below
+4.5 to 1. Titles are set in Cardo and text in Inter; both fonts are served from `site/fonts/`, each
+with its license. The character is a gazelle:
+
+```
+site/gazelle.webp            the home page, beside the title
+site/gazelle-head.webp       the head only, beside the name in the menu
+site/favicon.png             32 by 32, the browser tab
+site/apple-touch-icon.png    180 by 180, the home screen of a phone
+```
 
 ## The steps files
 
