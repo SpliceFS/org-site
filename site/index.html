@@ -2,23 +2,21 @@
 <title>SpliceFS</title>
 <meta name="description" content="SpliceFS is an open source distributed file system that reads each file from every server that holds it, at the same time. Reading works today; writing is next.">
 <style>
-<!-- part: style-base -->
-p { margin: 0 0 16px; }
-.links { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 32px 0 0; padding: 0; list-style: none; }
-.card {
-  display: block; height: 100%; padding: 16px; text-decoration: none; color: var(--fg);
-  border: 1px solid var(--border); border-radius: 8px;
-  transition: border-color .15s, background-color .15s;
+<!-- part: style-base wrap=1120px glow="radial-gradient(ellipse 900px 700px at 78% 340px, rgba(0, 82, 216, .42), transparent 72%), radial-gradient(ellipse 700px 420px at 6% 0, rgba(0, 130, 148, .14), transparent 70%), linear-gradient(180deg, #061B42, #09090B 1100px)" -->
+.hero { display: grid; gap: 40px; align-items: center; }
+.hero h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 20px; }
+.hero .lead { max-width: 34em; }
+.hero img { display: block; width: 220px; height: auto; margin: 0 auto; filter: drop-shadow(0 0 56px rgba(37, 110, 243, .55)); }
+main .wrap > p, .how, .plainlinks { max-width: 760px; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 3fr 2fr; gap: 56px; }
+  .hero .lead { font-size: 20px; }
+  .hero img { width: 100%; max-width: 380px; }
 }
-.card:hover { border-color: var(--accent); background: var(--hover-bg); }
-.card strong { display: block; font-weight: 600; }
-.card span { display: block; font-size: 14px; color: var(--muted); }
-h2 { font-size: 22px; line-height: 1.3; margin: 48px 0 8px; }
-.small { font-size: 14px; color: var(--muted); }
 .how { padding-left: 20px; }
 .how li { margin: 0 0 10px; }
 .pkgs { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
-.pkg { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.pkg { display: flex; align-items: center; gap: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .pkg-logo { flex: 0 0 32px; width: 32px; height: 32px; }
 .pkg-text { min-width: 0; }
 .pkg-text strong { display: block; font-weight: 600; }
@@ -27,8 +25,6 @@ h2 { font-size: 22px; line-height: 1.3; margin: 48px 0 8px; }
 .pkg-chip { display: inline-flex; align-items: center; gap: 6px; }
 .pkg-mini { flex: 0 0 16px; width: 16px; height: 16px; }
 .pkg-note { margin: 16px 0 4px; }
-footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 48px; font-size: 14px; color: var(--muted); }
-@media (max-width: 560px) { h1 { font-size: 26px; } }
 /* Seven tiles would leave one alone in the last row, so one tile spans the row. Six cards fill two rows of three. */
 @media (min-width: 641px) {
   .links { grid-template-columns: repeat(6, minmax(0, 1fr)); }
@@ -36,18 +32,17 @@ footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 
   .pkgs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pkg-wide { grid-column: 1 / -1; }
 }
-.lead { font-size: 19px; }
 .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
-.btn { display: inline-block; padding: 9px 18px; border: 1px solid var(--accent); border-radius: 8px; text-decoration: none; font-weight: 600; }
-.btn.primary { background: var(--accent); color: var(--bg); }
-.btn:hover { background: var(--hover-bg); }
-.btn.primary:hover { background: var(--accent); opacity: .88; }
+.btn { display: inline-block; padding: 11px 20px; border: 1px solid #5A5D63; border-radius: 4px; background: var(--surface); color: var(--accent-hover); text-decoration: none; font-weight: 600; }
+.btn:hover { background: var(--hover-bg); color: var(--accent-hover); }
+.btn.primary { border-color: transparent; background: linear-gradient(90deg, #7AAAFF, #2CD8F3) border-box; color: #0F1216; }
+.btn.primary:hover { background: var(--accent-hover); color: #0F1216; }
 .gets { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
-.get { padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.get { padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .get strong { display: block; margin-bottom: 4px; }
 .get span { display: block; font-size: 15px; color: var(--muted); }
 .fit { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0 0; }
-.fit div { padding: 16px; border: 1px solid var(--border); border-radius: 8px; }
+.fit div { padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .fit ul { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
 .fit li { margin: 0 0 6px; }
 /* A dashed outline means planned, as in the pictures of the how-it-works page. */
@@ -58,16 +53,20 @@ footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 
   .gets, .fit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gets.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
 </head>
 <body>
 <!-- part: header -->
 <main>
   <div class="wrap">
-    <h1>The file system that reads from all your servers at once.</h1>
-    <p class="lead">SpliceFS is an open source distributed file system. It reads each file from every server that holds it, at the same time, so every server you add makes reading faster. Reading works today. Writing is next.</p>
-    <p class="cta"><a class="btn primary" href="/install/">Install</a> <a class="btn" href="/how-it-works/">See how it works</a></p>
+    <div class="hero">
+      <div>
+        <h1>The file system that reads from all your servers at once.</h1>
+        <p class="lead">SpliceFS is an open source distributed file system. It reads each file from every server that holds it, at the same time, so every server you add makes reading faster. Reading works today. Writing is next.</p>
+        <p class="cta"><a class="btn primary" href="/install/">Install</a> <a class="btn" href="/how-it-works/">See how it works</a></p>
+      </div>
+      <img src="/gazelle.webp" width="780" height="1201" alt="The SpliceFS gazelle">
+    </div>
 
     <h2>What it does today</h2>
     <ul class="gets three">

@@ -5,9 +5,11 @@ checked is what a visitor gets. The change log page is built from the files in t
 """
 
 import atexit
+import itertools
 import pathlib
 import re
 import shutil
+import struct
 import sys
 import tempfile
 import unittest
@@ -39,6 +41,29 @@ SYSTEM = re.compile(r'<section class="os" id="(\w+)" data-os="\1">(.*?)<!-- end 
 STEP = re.compile(r'<section class="one" id="\w+-\w+">(.*?)</section>', re.DOTALL)
 CHOOSER = re.compile(r'class="chooser"')
 SYSTEM_BUTTON = re.compile(r'<button type="button" class="seg" data-os="(\w+)"')
+
+ICONS = {"icon": "favicon.png", "apple-touch-icon": "apple-touch-icon.png"}
+OUTSIDE = re.compile(r'<a ([^>]*href="https?://[^>]*)>(.*?)</a>', re.DOTALL)
+COLOR = re.compile(r"--([a-z0-9-]+): (#[0-9A-Fa-f]{6});")
+# Every color that text is written in. A page defines only those it uses.
+TEXT_COLORS = (
+    "fg lead muted accent accent-hover s1 s2 s3 yes part no na "
+    "c-cmd c-kw c-flag c-str c-url c-path c-var c-op c-here c-cmt"
+).split()
+BACKGROUNDS = ("bg", "surface", "hover-bg")
+
+
+def luminance(color):
+    """The relative luminance of a #rrggbb color, as WCAG 2 defines it."""
+    parts = [int(color[at : at + 2], 16) / 255 for at in (1, 3, 5)]
+    red, green, blue = [p / 12.92 if p <= 0.04045 else ((p + 0.055) / 1.055) ** 2.4 for p in parts]
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+def contrast(one, other):
+    """The contrast ratio of two colors, 1 to 21."""
+    light, dark = sorted((luminance(one), luminance(other)), reverse=True)
+    return (light + 0.05) / (dark + 0.05)
 
 
 class TestPages(unittest.TestCase):
@@ -80,6 +105,36 @@ class TestPages(unittest.TestCase):
                     source.read_text(encoding="utf-8"), page.read_text(encoding="utf-8"), STEPS
                 )
                 self.assertEqual(found, [])
+
+    def test_every_page_names_the_icon_of_the_browser_tab_and_of_the_home_screen(self):
+        for page in PAGES:
+            with self.subTest(page=str(page.relative_to(BUILT))):
+                text = page.read_text(encoding="utf-8")
+                for rel, name in ICONS.items():
+                    self.assertEqual(text.count(f'<link rel="{rel}" href="/{name}"'), 1)
+
+    def test_each_icon_is_a_square_picture_of_the_size_its_place_asks_for(self):
+        for name, size in (("favicon.png", 32), ("apple-touch-icon.png", 180)):
+            with self.subTest(icon=name):
+                data = (BUILT / name).read_bytes()
+                self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+                self.assertEqual(struct.unpack(">II", data[16:24]), (size, size))
+
+    def test_every_link_to_another_site_opens_in_a_new_tab_and_says_so(self):
+        for page in PAGES:
+            for attributes, content in OUTSIDE.findall(page.read_text(encoding="utf-8")):
+                with self.subTest(page=str(page.relative_to(BUILT)), link=attributes):
+                    self.assertIn('target="_blank" rel="noopener"', attributes)
+                    self.assertTrue(content.endswith("(opens in a new tab)</span>"))
+
+    def test_text_can_be_read_on_its_background(self):
+        # 4.5 to 1 is the least that WCAG 2 level AA accepts for text of normal size.
+        for page in PAGES:
+            colors = dict(COLOR.findall(page.read_text(encoding="utf-8")))
+            for text, background in itertools.product(TEXT_COLORS, BACKGROUNDS):
+                if text in colors:
+                    with self.subTest(page=str(page.relative_to(BUILT)), text=text, on=background):
+                        self.assertGreaterEqual(contrast(colors[text], colors[background]), 4.5)
 
     def test_the_current_page_is_the_only_one_marked_in_the_menu(self):
         for page in PAGES:

@@ -2,39 +2,23 @@
 <title>Install SpliceFS</title>
 <meta name="description" content="Install SpliceFS on Debian, Ubuntu, RHEL, Rocky Linux, AlmaLinux, Amazon Linux, openSUSE, Alpine and FreeBSD.">
 <style>
-<!-- fill: light-extra -->
-  --accent-tint: #e6f4f8;
-  --code-bg: #f6f8fa;
-  --c-cmd: #0550ae;
-  --c-kw: #8250df;
-  --c-flag: #953800;
-  --c-str: #116329;
-  --c-url: #0a6678;
-  --c-path: #1f2328;
-  --c-var: #a0236f;
-  --c-op: #59636e;
-  --c-here: #59636e;
-  --c-cmt: #59636e;
+<!-- fill: extra -->
+  --accent-tint: #14284D;
+  --c-cmd: #79c0ff;
+  --c-kw: #d2a8ff;
+  --c-flag: #ffa657;
+  --c-str: #7ee787;
+  --c-url: #56d4dd;
+  --c-path: #EFF1F5;
+  --c-var: #ff9bce;
+  --c-op: #A8AAAE;
+  --c-here: #A8AAAE;
+  --c-cmt: #A8AAAE;
 <!-- end fill -->
-<!-- fill: dark-extra -->
-    --accent-tint: #0e2a33;
-    --code-bg: #161b22;
-    --c-cmd: #79c0ff;
-    --c-kw: #d2a8ff;
-    --c-flag: #ffa657;
-    --c-str: #7ee787;
-    --c-url: #56d4dd;
-    --c-path: #e6edf3;
-    --c-var: #ff9bce;
-    --c-op: #9198a1;
-    --c-here: #9198a1;
-    --c-cmt: #9198a1;
-<!-- end fill -->
-<!-- part: style-base focus-extra=", button:focus-visible" -->
-p { margin: 0 0 16px; }
-.lead { font-size: 19px; margin: 0 0 8px; }
-.small { font-size: 14px; color: var(--muted); margin: 0; }
-h2 { font-size: 26px; line-height: 1.25; margin: 0 0 4px; letter-spacing: -0.01em; }
+<!-- part: style-base -->
+.lead { margin: 0 0 8px; }
+.small { margin: 0; }
+h2 { font-size: 32px; margin: 0 0 4px; }
 h3 { font-size: 22px; line-height: 1.3; margin: 0 0 16px; }
 section.one { margin-top: 32px; }
 section.more { border-top: 1px solid var(--border); margin-top: 48px; padding-top: 32px; }
@@ -47,7 +31,7 @@ details p { margin: 0 0 12px; }
 html.js .chooser { display: block; }
 .seg-group { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg {
-  font: inherit; font-size: 14px; line-height: 1; padding: 8px 12px; color: var(--fg); background: var(--bg);
+  font: inherit; font-size: 14px; line-height: 1; padding: 8px 12px; color: var(--fg); background: var(--surface);
   border: 1px solid var(--border); border-radius: 6px; cursor: pointer;
   transition: border-color .15s, background-color .15s;
 }
@@ -57,7 +41,7 @@ section.os { margin-top: 48px; }
 html.js section.os { display: none; margin-top: 32px; }
 html.js section.os.active { display: block; }
 section.one p { margin: 0 0 12px; }
-.block { border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); margin: 0 0 12px; min-width: 0; overflow: hidden; }
+.block { border: 1px solid var(--border); border-radius: 8px; background: var(--surface); margin: 0 0 12px; min-width: 0; overflow: hidden; }
 .bar { display: flex; align-items: center; justify-content: space-between; min-height: 38px; padding: 4px 8px 4px 16px; border-bottom: 1px solid var(--border); }
 .label { font-size: 13px; color: var(--muted); }
 .copy {
@@ -80,12 +64,9 @@ pre code { font: inherit; }
 .t-op { color: var(--c-op); }
 .t-here { color: var(--c-here); }
 .t-cmt { color: var(--c-cmt); }
-code.inline { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; background: var(--code-bg); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
-footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 48px; font-size: 14px; color: var(--muted); }
+code.inline { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; background: var(--surface); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
 footer p { margin: 0 0 4px; }
 footer .keys a { margin-right: 16px; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-@media (max-width: 560px) { h1 { font-size: 26px; } }
 @media (prefers-reduced-motion: reduce) {
   .copy, .seg { transition: none; }
 }

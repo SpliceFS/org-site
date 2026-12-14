@@ -228,5 +228,29 @@ class TestMain(Folder):
         self.assertIn("usage", "".join(errors))
 
 
+class TestExternalLinks(Folder):
+    """A link that leaves the site opens in a new tab and says so; every other link is left alone."""
+
+    def test_a_link_to_another_site_opens_in_a_new_tab_and_says_so(self):
+        self.assertEqual(
+            self.expand('<p>See <a href="https://example.com/a">the source</a>.</p>\n'),
+            '<p>See <a href="https://example.com/a" target="_blank" rel="noopener">the source'
+            '<span class="sr-only"> (opens in a new tab)</span></a>.</p>\n',
+        )
+
+    def test_the_other_attributes_and_the_content_are_kept(self):
+        built = self.expand('<a class="card" href="http://example.com"><strong>A</strong></a>\n')
+        self.assertIn('<a class="card" href="http://example.com" target="_blank" rel="noopener">', built)
+        self.assertIn("<strong>A</strong><span", built)
+
+    def test_a_link_inside_the_site_is_unchanged(self):
+        text = '<a href="/install/">Install</a> <a href="#one">One</a>\n'
+        self.assertEqual(self.expand(text), text)
+
+    def test_a_link_in_a_part_is_marked_too(self):
+        self.part("menu", '<a href="https://example.com">Code</a>\n')
+        self.assertEqual(self.expand("<!-- part: menu -->\n").count('target="_blank"'), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

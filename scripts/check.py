@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Checks the finished pages in build/ before they are published.
 
-Every HTML file must be plain ASCII, have balanced tags, and link only to pages that exist.
+Every HTML file must be plain ASCII, have balanced tags, and name only pages, pictures and
+fonts that exist.
 Every code block that its source page fills from a steps file must read exactly that file.
 A page that fails here would be published broken, so the publish job runs this first.
 """
 import pathlib
+import re
 import sys
 from html.parser import HTMLParser
 
@@ -16,6 +18,8 @@ SITE = ROOT / "build"
 SOURCE = ROOT / "site"
 # Elements that have no closing tag.
 VOID = {"meta", "link", "img", "br", "hr", "input", "col", "circle", "path", "use"}
+# A file named by a style rule.
+STYLE_FILE = re.compile(r"url\(([^)]+)\)")
 
 
 class Page(HTMLParser):
@@ -36,8 +40,12 @@ class Page(HTMLParser):
 
     def note_links(self, attrs):
         for name, value in attrs:
-            if name == "href" and value:
+            if name in ("href", "src") and value:
                 self.links.append(value)
+
+    def handle_data(self, data):
+        if self.open and self.open[-1] == "style":
+            self.links += STYLE_FILE.findall(data)
 
     def handle_endtag(self, tag):
         if tag in VOID:
