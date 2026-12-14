@@ -1,15 +1,13 @@
 name: Publish
 # Every job has a time limit: 3 times its longest run, so a hang fails in minutes.
 
-# Every change of main is checked and then published to https://splicefs.org.
+# The website is paused: splicefs.org forwards to https://bluerival.com/oss/splicefs, so nothing
+# is published by itself. To bring the website back, stop the forwarding and add these triggers:
+#   push, branches: [main]                           every change of main is published
+#   repository_dispatch, types: [release-published]  sent by each release of the server, the
+#     client and the packages, because the change log page is built from their change log files
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
-  # Sent by the release of the server, the client and the packages: the change log page
-  # is built from their change log files, so it is published again after each release.
-  repository_dispatch:
-    types: [release-published]
 
 permissions:
   contents: read

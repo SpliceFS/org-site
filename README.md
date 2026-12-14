@@ -1,6 +1,12 @@
 # splicefs.org
 
-The website of the SpliceFS project, https://splicefs.org: the home page, how it works, the
+**This website is paused.** SpliceFS is described at https://bluerival.com/oss/splicefs, and
+every address of splicefs.org forwards there. While that is so, a merge into `main` and a release
+publish nothing here: the `Publish` workflow runs only when a person starts it, and its last step
+fails as long as splicefs.org forwards. To bring the website back, stop the forwarding and put the
+two triggers back that the top of `.github/workflows/publish.yml` names.
+
+The website of the SpliceFS project, splicefs.org: the home page, how it works, the
 [comparison](https://splicefs.org/compare/) with other file systems, the
 [install page](https://splicefs.org/install/), and the change log.
 
@@ -105,7 +111,7 @@ python3 -m http.server --directory build 8000    # then open http://localhost:80
 make check                                       # the pages are well formed and their links lead somewhere
 ```
 
-When the change reaches `main`, the `Publish` workflow checks the pages, copies `build/` to the
+When the website is not paused and the change reaches `main`, the `Publish` workflow checks the pages, copies `build/` to the
 server, and compares the live home page with the commit. The site is live about a minute after
 the merge.
 
